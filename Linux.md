@@ -1,0 +1,14 @@
+- Has 3 file descriptors - 0 (`sidin`), 1 (`stdout`) and 2 (`stderr`)
+- `|` pipe operator used to combine and connect commands
+- `ls -la /etc | less` to "pipe" output with `less` to easily view all directories and information on command line
+- `cut` command can be used to extract text based on specific conditions and even replace existing delimiters from extracted content
+- `head` to print first 10 lines of file
+- `tail -f` to monitor real time update of a file
+- `expand` to improve formatting of a file; this outputs to command line (converts tabs to spaces)
+- `join` to merge small files into a single file
+- `sort` used to alphateically sort files (can be reversed or sort by numuerical value)
+- `tr` for processing content
+- `uniq` used to output a version of content from specified file with no duplicated content
+- `wc` word command command to analyze counts in a file
+- `nl` can inspect files with numbered lines next to each content within selected file
+- `grep` most used to process text in one file to another
