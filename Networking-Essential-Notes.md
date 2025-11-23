@@ -21,4 +21,15 @@
          - Load balancer can be on client side (less latency) but client need updates about server (good for internal microservice)
          - Dedicated load balancer. Between client and servers - makes health checks to server and allocate request traffic as needed.
          - Layer 4 (accept and make TCP connection; like it doesn't exist since all it does is make connection to server - used for stateful) or layer 7 (accept requests and send request to server. Connection may be different from client to load balancer and connection from load balancer to server) load balancer
-- Regionalization  
+- Regionalization
+   - Latency to make connection from one region to another. Speed of light can only be so fast through fibre optics
+   - Duplicate systems in specific regions to ensure regional benefit; try to make databases/servers in specific regions. Co-locating data (keep server and database as close as you can). Or partition or replicate depending on case.
+   - CDN. Edge locations ("gateways" users will connect to). To update, edge location updates by making request to origin server to update cache if needed.
+- Timeouts, backoffs and retries (handling failures/faults).
+   - Network going down or partitioning in network.
+   - Client connect to server and make sure at some point; they get timeout to give user feedback. With timeouts, have retries.
+   - Use backoffs. Time between each or new retries will increase. To spread out load to reduce number of request server is receiving during a period. This spreads all clients at same backoff - load not "spreaded" enough.
+   - Jitter. Different clients not have backoffs and introduce randomness to spread retries in a set period to reduce failure rate. 
+- Cascading failures
+   - Server A -> Server B -> Database -> Snapshot (cascading failure of services due to retries between each servers).
+   - Circuit breaker. Will execute when a number of failures have been met; then informs server prior that something has happened for manual intervention.
