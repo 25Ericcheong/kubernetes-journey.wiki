@@ -1,5 +1,15 @@
 # Understanding Kubernetes Networking in 30 minutes by CNCF
 - [Reference](https://www.youtube.com/watch?v=Mj04QOqAaJ8)
+- Pod, Node and then Cluster
+- Container Network Interface (CNI). Plugin that manages network of Pods (does IP address allocation)
+- Each node has external IP address
+- CNI; how to manage network interface, IP addresses and traffic routing
+- Cluster IP and Nodeport; service provide a single IP address. Using a service to contact other nodes
+- Nodeport allow ports to be used to represent IP addresses of each nodes internally (Pods should have short life span and will be destroyed and re-created)
+- Kube Proxy. Runs on each nodes - routes all traffic to corresponding pods (when renewed)
+- CoreDNS used to route traffic when it reached node based on the name
+- Network Policy will deny communication between nodes (for security purpooses)
+- Several nodes and Kube proxy how they communicate with one and another - Kube proxy communicates with API server to find out what the traffic rules are.
 
 # Kubernetes Networking Explained by Mischa
 - [Reference](https://www.youtube.com/watch?v=J8jAzqbXxjE)
