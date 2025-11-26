@@ -23,7 +23,6 @@
 - Outside Pod, use IP address assigned to pods
 - Container Network Interface (CNI) used to connect one Pod to another. Networking done on Linux level (via IP tables)
 - By default given Flannel, but to use network policies - use `cilium`
-
 - Services. 
 - Pod should not have long lifespan. Constantly changing and moving from one pod to another
 - IP addresses change all the time
@@ -32,3 +31,11 @@
 - ClusterIP service used to route traffic to specific pods based on `label`
 - Instead of IP addresses. Use `NodePort` to expose a port on each node/pod to allow dirrect acesss. Not recommended
 - Load balancer. 
+
+# Deploying first Application
+- [Reference](https://www.youtube.com/watch?v=XltFOyGanYE&t=15s)
+- Separate copy for dependencies and source code so we cache dependencies when we make changes to source code (save time)
+- After creating image, need a way to store and pull during deployment
+- Get image into container registry to use as part of deployment in next step
+- Example used Docker hub (publicly available)
+- Used Kubernetes specific cloud provider. Not relevant anymore. 
