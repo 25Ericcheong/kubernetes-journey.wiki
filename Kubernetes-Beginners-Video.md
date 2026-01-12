@@ -1,0 +1,12 @@
+Essential kubectl commands
+- `kubectl get pods`
+   - Large number of `RESTARTS` is bad
+- `kubectl apply -f filename.yml` (apply whats in manifest to cluster)
+- `kubectl describe pod podname` (has events to inform us of what has happened to pod)
+- `kubectl delete -f filename.yml` (deletes pod) OR `kubectl delete pod podname`
+- `kubectl get namespace` Gets pods in default namespace - same as `kubectl get pods -n namespace_name`
+- Namespace used for access control
+- In manifest, if you don't define where pods are created - will go to `default` (set by context). To define, add to `metadata.namespace`
+- Kubernetes is a shared environment - ensure to set resource quota for a namespace
+- Can also specify where resources are built with `spec`- can specific resource quota applied to namespace
+- `apiVersion` 
