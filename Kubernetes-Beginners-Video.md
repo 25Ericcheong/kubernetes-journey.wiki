@@ -9,4 +9,6 @@ Essential kubectl commands
 - In manifest, if you don't define where pods are created - will go to `default` (set by context). To define, add to `metadata.namespace`
 - Kubernetes is a shared environment - ensure to set resource quota for a namespace
 - Can also specify where resources are built with `spec`- can specific resource quota applied to namespace
-- `apiVersion` 
+- `apiVersion` upgrading means some changes in fields in manifest perhaps
+- Can set resources quota and resources limit defined for a namespace (preventing pods from hogging all resources)
+- Live (if fail more than set frequency - kill container) and ready (fail more than frequency - stop traffic from going to pod) probe
