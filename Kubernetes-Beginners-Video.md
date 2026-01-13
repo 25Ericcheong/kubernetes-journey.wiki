@@ -12,3 +12,4 @@ Essential kubectl commands
 - `apiVersion` upgrading means some changes in fields in manifest perhaps
 - Can set resources quota and resources limit defined for a namespace (preventing pods from hogging all resources)
 - Live (if fail more than set frequency - kill container) and ready (fail more than frequency - stop traffic from going to pod) probe
+- `port-forward` to expose a port for us to access a container's port that lives within the pod
