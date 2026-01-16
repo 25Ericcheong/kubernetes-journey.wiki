@@ -21,3 +21,25 @@ Essential kubectl commands
 - Ensure secrets are same namespace as pods that want to use them
 - For secrets, will need to have own encryption solution
 - Every container in pod will generate logs.  
+- Persistent volume. Mount path in pod -> volume -> persistent volume claim (connected to) -> persistent volume (abstracted space taken from) -> storage space -> recognized by Kubernetes because of storage class
+- For a pod to be communicated, will need a service. IP addresses for a pod will keep changing when deleting and recreating
+- 3 kinds of services. `ClusterIP` (under `Endpoints` will have IP addresses of other pods in this service), `NodePort` and `LoadBalancer`
+- With `ClusterIP`, other pods can now talk to one and another. `busybox` allows us to perform `curl`
+- Will require security to ensure only specific pods can talk to another pods. this will require `NetworkPolicy`
+- `NetworkPolicy` targets a namespace (ensure pods also in there)
+   - `Ingress` traffic coming in
+   - `Egress` traffic going out
+   - `podSelector` to select specific pods with specified labels to be controlled
+   - Pods in different namespaces can talk to each other even though in different namespaces
+   - `namespaceSelector` to control specific pods only can talk to specific namespaces
+   - Default deny network policy - if `podSelector: {}` means we select all pods in specific namespace
+   - Can route network traffic to specific container for a pod. A pod can have multiple containers
+   - Port, target port and node port
+- Kube proxy has access to IP addresses that services have mapped to/from pods
+- Multi-node cluster
+- Not guaranteed that one pod will be communicating with the same pod from a different node
+- Pod to pod communication; `ClusterIP`
+- `Nodeport` allows external access into pods (in cluster) without Kube proxy
+- `Loadbalancer` uses `Nodeport` will require external machine (does not come with Kubernetes)
+   - Requests will go to `Loadbalancer` (instead of round robin by Kube proxy) and manages load better to route to available pods
+- Port forward to expose port to public (will need to go through controller plane)
