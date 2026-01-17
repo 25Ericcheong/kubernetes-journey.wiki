@@ -1,0 +1,7 @@
+- Alpine Linux is minimal Linux image; designed to run from computer's RAM. Size is 5MB
+- `docker container ls -a` view all regardless running or not
+- `docker container run -d alpine ping host.docker.internal` running a Docker container as a daemon (run in background detached from current shell)
+- A container running in separate shell with no processes running will stop on its own. To keep it alive use `-i` option
+- `docker exec -it hungry_chaplygin sh` to start a shell in container to run commands in it too
+- `docker container rm container_name -f removes container regardless if it is running
+- `docker rmi -f image_name` force remove image with `image_name`
