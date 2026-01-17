@@ -1,0 +1,8 @@
+- Image layers related to filesystem changes: additions, deletions and modifications
+- Below is to demo creating images manually (normally use Dockerfile)
+   - `docker run --name=base-container -ti ubuntu` run ubuntu in container created
+   - `apt update && apt install -y nodejs` install `nodejs`
+   - `docker container commit -m "Add node" base-container node-base` adds new image layer to existing image layer
+   - `docker image history node-base` lists history of image called `node-base`
+   - `docker container commit -c "CMD node app.js" -m "Add app" app-container sample-app` save current container's changes/state as a new image and additional configuration to image to set default command when starting a container. For this example, we set auto execution of `node app.js`
+- `docker image history image_name` look at the commit history or changes when creating image
